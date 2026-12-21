@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nicholas Carlone's volunteer software project for a microscopy research workflow, developed with requirements and feedback from Feiyang Chen at UMass Amherst." />
+  <meta name="theme-color" content="#f7f6f2" />
+  <title>Image Analysis Automation | Nicholas Carlone</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="wordmark" href="../index.html#home">Nicholas Carlone<span aria-hidden="true">.</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#writing">Writing</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a class="nav-resume" href="../resume.pdf" target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" class="container case-study">
+    <header class="case-header">
+      <a class="case-back" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+      <p class="eyebrow">Research software · Volunteer project</p>
+      <h1>Image Analysis Automation</h1>
+      <p class="case-subtitle">Building a desktop workflow around a researcher’s needs.</p>
+      <p class="case-lead">I developed a Windows application that brings microscopy image preparation, researcher review, nuclei analysis and reporting into one local workflow. I built it as a volunteer project, working directly with <strong>Feiyang Chen at the University of Massachusetts Amherst</strong> to define specifications, prioritize features and refine the workflow around her research needs.</p>
+      <dl class="case-facts">
+        <div><dt>My role</dt><dd>Volunteer software developer — requirements, workflow design, implementation, testing and handoff.</dd></div>
+        <div><dt>Researcher stakeholder</dt><dd>Feiyang Chen — scientific requirements, workflow priorities and feedback.</dd></div>
+        <div><dt>Technology</dt><dd>Python, Tkinter, NumPy, SciPy, scikit-image, OpenCV, TIFF and HTML; optional Cellpose integration.</dd></div>
+      </dl>
+    </header>
+
+    <section id="demo" class="case-demo" aria-labelledby="demo-title">
+      <div class="case-demo-heading"><div><p class="eyebrow">See the workflow</p><h2 id="demo-title">A synthetic walkthrough.</h2></div><p>60 seconds · Captioned · Silent</p></div>
+      <figure>
+        <video controls playsinline preload="none" poster="../images/image-analysis-demo-poster.jpg" width="1920" height="1080" aria-label="Image Analysis Automation synthetic workflow demonstration" aria-describedby="demo-caption">
+          <source src="../videos/image-analysis-demo.mp4" type="video/mp4" />
+          <track kind="captions" src="../videos/image-analysis-demo.en.vtt" srclang="en" label="English" />
+          <p>Your browser doesn’t support embedded video. <a href="../videos/image-analysis-demo.mp4">Open the synthetic demo</a> or read the transcript below.</p>
+        </video>
+        <figcaption id="demo-caption">A captioned sequence of actual application captures and labeled saved-output excerpts. All image inputs are synthetic. Processing waits are omitted; this is not a speed or biological accuracy benchmark.</figcaption>
+      </figure>
+      <details class="case-transcript">
+        <summary>Read the demo transcript</summary>
+        <ol>
+<li><h3>00–05 seconds · A workflow built for a researcher</h3><p>Nicholas Carlone · volunteer software developer<br />Requirements and workflow feedback: Feiyang Chen, UMass Amherst.</p></li>
+<li><h3>05–10 seconds · Choose the images</h3><p>Group matching TIFF channels and keep source images separate from results.</p></li>
+<li><h3>10–16 seconds · Assign channel roles</h3><p>Choose DAPI and optional PPH3 explicitly. Numbered channels do not imply a stain identity.</p></li>
+<li><h3>16–23 seconds · Inspect original pixels</h3><p>Switch channels and zoom. Display enhancement does not change quantitative measurements.</p></li>
+<li><h3>23–31 seconds · Review before analysis</h3><p>Check the proposed wound boundary and three 1000 × 1000 native sampling regions.</p></li>
+<li><h3>31–38 seconds · Adjust and confirm</h3><p>Move a sampling region, review the placement, then explicitly confirm before analysis.</p></li>
+<li><h3>38–46 seconds · Inspect the report</h3><p>Per-region measurements and image summaries include pooled percentages and variability.</p></li>
+<li><h3>46–54 seconds · Trace objects to measurements</h3><p>Saved labeled views and object IDs connect the images to measurement records.</p></li>
+<li><h3>54–60 seconds · Research software, with clear limits</h3><p>Source remains private.<br />This demo uses synthetic inputs only.<br />Independent biological validation is pending.</p></li>
+        </ol>
+      </details>
+    </section>
+
+    <article class="case-body" aria-label="Project case study">
+<h2>The challenge</h2>
+<p>The project needed more than a nuclei-detection script. A researcher also needed to choose the correct image channels, inspect the original images, check the wound outline and sampling regions, understand the measurements, and keep results organized. Those decisions needed to be visible in the application, with clear instructions for someone who did not want to manage Python scripts.</p>
+<p>My focus was translating those practical requirements into a coherent application, while keeping the scientific assumptions and remaining limitations explicit.</p>
+<h2>Working with the researcher</h2>
+<p>I worked with Feiyang to decide what belonged in the workflow and how each stage should behave. Her feedback shaped features such as channel selection, source-image previews, editable wound outlines, movable sampling regions and clearer result tables.</p>
+<p>That collaboration involved turning requests into specific behavior: which controls should be available at each stage, what had to be confirmed before analysis, and what information a report needed to explain its results. I used an AI-assisted development workflow to support implementation and testing, while directing the project through requirements and iterative evaluation of the application's behavior.</p>
+<h2>What I built</h2>
+<ol>
+<li><strong>Inspect and configure.</strong> Group channel TIFFs by image field, assign their roles, and preview original images with zoom and pan. Images are processed locally.</li>
+<li><strong>Review the preparation.</strong> Inspect a proposed wound outline and three sampling regions, edit the outline or move regions, then confirm before running analysis.</li>
+<li><strong>Run the selected method.</strong> Support paired DAPI/PPH3 analysis or a separate DAPI-only workflow, with an optional pretrained Cellpose-based detector. The paired mode relates a nuclear-stain image (DAPI) to a second marker image (PPH3).</li>
+<li><strong>Review the results.</strong> Produce portable HTML reports with labeled images, per-region and image-level tables, optional CSV downloads, and wound measurements when available.</li>
+</ol>
+<figure class="case-figure">
+  <img src="../images/image-analysis-preparation.jpg" alt="Actual preparation review window showing the proposed wound and three native sampling regions, with one region moved on a synthetic image." width="1727" height="1322" loading="lazy" />
+  <figcaption>The researcher can move a sampling region and confirm the placement before analysis. This capture uses an artificial image.</figcaption>
+</figure>
+<h2>Engineering decisions</h2>
+<p><strong>Keep display and measurement separate.</strong> Display enhancement helps researchers inspect images, while quantitative measurements use the native source intensities. Source checks and native coordinates help keep the analysis connected to the input files.</p>
+<p><strong>Make the detector replaceable.</strong> I implemented a versioned subprocess interface so a compatible detector can be replaced without rewriting preparation, measurements or reporting. Input/output validation checks the returned masks, dimensions and object identities.</p>
+<p><strong>Plan for handoff.</strong> Grouped setup scripts, pinned dependencies, a separate optional model environment and offline guides make installation and maintenance explicit. The workflow is designed to remain usable without requiring the original developer to edit code for routine operation.</p>
+<figure class="case-figure">
+  <img src="../images/image-analysis-report.png" alt="Rendered synthetic output excerpt showing three reviewed regions, illustrative candidate counts, a pooled percentage and sample standard deviation." width="1600" height="1000" loading="lazy" />
+  <figcaption>Rendered from saved synthetic report data; this is an output excerpt, not a browser screenshot or biological accuracy benchmark.</figcaption>
+</figure>
+<h2>Verification and current limits</h2>
+<p>An isolated showcase build passed <strong>218 software tests</strong>, covering application behavior, synthetic scientific fixtures, interface contracts and GUI interactions. Complete synthetic runs exercised both paired and DAPI-only reporting. Separate verification scripts checked saved object masks against reported areas, raw intensity measurements, coordinates and summary statistics.</p>
+<p>These checks establish engineering behavior, not biological accuracy. Automated detection and stain decisions remain provisional; missed nuclei, artifacts and incorrect boundaries or splits still require further scientific validation. The optional Cellpose integration uses official pretrained nuclei weights, not a model I trained.</p>
+<h2>Outcome</h2>
+<p>The result is a working desktop application with a documented installation and maintenance path, supported by a private source repository. This project gave me experience translating a researcher's requirements into software, iterating on usability, maintaining reproducible outputs and planning for long-term ownership.</p>
+<p>The demonstration uses clearly labeled synthetic inputs. The source repository remains private, and real research images and results are excluded from this case study. Measured time savings and independent accuracy improvements have not been established.</p>
+      <aside class="case-note"><strong>Source repository private.</strong> This page showcases the workflow and engineering decisions. It does not distribute the application’s source code or the lab’s research examples.</aside>
+    </article>
+    <div class="case-return"><a class="button button-primary" href="../index.html#contact">Discuss this project <span aria-hidden="true">↗</span></a> <a class="button button-secondary" href="../index.html#projects">Back to projects <span aria-hidden="true">↗</span></a></div>
+  </main>
+  <footer class="container footer"><p>© 2026 Nicholas Carlone</p><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>

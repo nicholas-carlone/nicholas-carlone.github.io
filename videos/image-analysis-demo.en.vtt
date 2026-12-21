@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+A workflow built for a researcher. Nicholas Carlone · volunteer software developer Requirements and workflow feedback: Feiyang Chen, UMass Amherst.
+
+00:00:05.000 --> 00:00:10.000
+Choose the images. Group matching TIFF channels and keep source images separate from results.
+
+00:00:10.000 --> 00:00:16.000
+Assign channel roles. Choose DAPI and optional PPH3 explicitly. Numbered channels do not imply a stain identity.
+
+00:00:16.000 --> 00:00:23.000
+Inspect original pixels. Switch channels and zoom. Display enhancement does not change quantitative measurements.
+
+00:00:23.000 --> 00:00:31.000
+Review before analysis. Check the proposed wound boundary and three 1000 × 1000 native sampling regions.
+
+00:00:31.000 --> 00:00:38.000
+Adjust and confirm. Move a sampling region, review the placement, then explicitly confirm before analysis.
+
+00:00:38.000 --> 00:00:46.000
+Inspect the report. Per-region measurements and image summaries include pooled percentages and variability.
+
+00:00:46.000 --> 00:00:54.000
+Trace objects to measurements. Saved labeled views and object IDs connect the images to measurement records.
+
+00:00:54.000 --> 00:01:00.000
+Research software, with clear limits. Source remains private. This demo uses synthetic inputs only. Independent biological validation is pending.
