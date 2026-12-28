@@ -10,8 +10,6 @@ Run `python -m http.server 8000` from this folder and open http://localhost:8000
 ## Planned content updates
 
 - Keep the Image Analysis Automation source repository private and use only labeled synthetic demonstration assets in the portfolio.
-- Replace `resume.pdf` with the updated resume after that project is complete.
-- Resolve the existing Weather Tool placeholder link when updating project content.
 - Edit the co-authored security paper before adding its public PDF link. Its current entry credits Nicholas's research and synthesis and authorship of the introduction and background sections.
 
 ## Image Analysis Automation case study
