@@ -55,11 +55,6 @@ h3 { font-size: 1.3rem; letter-spacing: -.025em; font-weight: 600; line-height: 
 .project-card h3 { margin-block: 15px 12px; font-size: 1.55rem; }
 .project-card > p { color: var(--muted); font-size: .94rem; }
 .project-card .tech { font-size: .78rem; margin-block: 24px; }
-.project-demo { width: 100%; margin-bottom: 24px; }
-.project-demo video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); }
-.project-demo video:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
-.project-demo figcaption { margin-top: 12px; font-size: .78rem; line-height: 1.6; color: var(--muted); }
-.project-demo figcaption strong { color: var(--ink); font-weight: 600; }
 .tech strong { color: var(--ink); font-weight: 600; }
 .links { margin-top: auto; font-size: .88rem; }
 .links a, .text-link { text-decoration: none; font-weight: 600; }
@@ -145,7 +140,7 @@ h3 { font-size: 1.3rem; letter-spacing: -.025em; font-weight: 600; line-height: 
 }
 
 
-/* Image Analysis Automation: featured project and shared-site case study. */
+/* Shared featured project cards and project case study. */
 .project-card-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 38px; }
 .featured-project-copy { min-width: 0; }
 .featured-project-copy > p { color: var(--muted); font-size: .94rem; }
@@ -153,7 +148,9 @@ h3 { font-size: 1.3rem; letter-spacing: -.025em; font-weight: 600; line-height: 
 .featured-project-copy .tech { margin-block: 22px; font-size: .78rem; }
 .featured-project-links { display: flex; flex-wrap: wrap; gap: 14px 25px; }
 .featured-project-media { min-width: 0; }
-.featured-project-media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 5px; }
+.featured-project-media img, .featured-project-media video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 5px; }
+.featured-project-media video { object-fit: contain; background: var(--paper); }
+.featured-project-media video:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
 .featured-project-media > a { display: block; border-radius: 5px; }
 .featured-project-media figcaption { margin-top: 12px; color: var(--muted); font-size: .78rem; line-height: 1.6; }
 .featured-project-media strong { color: var(--ink); font-weight: 600; }
